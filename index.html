@@ -3,295 +3,484 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>전기와 자기 퀴즈</title>
-<meta name="description" content="중학교 2학년 과학 '전기와 자기' 단원 복습 퀴즈">
+<title>전기 도시를 밝혀라! · 전기와 자기 퀴즈 게임</title>
+<meta name="description" content="중2 과학 Ⅶ. 전기와 자기 단원 복습 퀴즈 게임">
+<meta name="theme-color" content="#0a0f24">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1014);--ink:light-dark(#14161c,#eef0f5);--mute:light-dark(#5b6170,#a3a9b8);--blue:light-dark(#2346ff,#2a3ad6);--card:light-dark(#ffffff,#171a21);--line:light-dark(#dfe2ea,#2b2f3a);--lamp:#ffcf33;--ok:light-dark(#14833b,#3ccf6e);--no:light-dark(#d83a3f,#ff6b6f);--soft:light-dark(#f2f4ff,#1b2040)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0a0f24;--bg2:#1a2350;--sky:linear-gradient(180deg,#070b22,#1b2560);--card:#111938;--card2:#19224b;--line:#2c3871;
+  --ink:#eef2ff;--mute:#a7b2dc;--acc:#ffd23f;--acc2:#56d8ff;--btnink:#211a00;--ok:#3ee08f;--no:#ff5b6e;--gold:#ffd23f}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:980px;margin:0 auto}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible+span{outline:3px solid var(--lamp);outline-offset:2px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;
+  background:radial-gradient(1200px 600px at 50% -10%,var(--bg2),transparent 70%),var(--bg);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:12px max(4vw,14px) 48px}
+#hero{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--sky);margin-bottom:16px;transition:height .4s}
+#hero svg{display:block;width:100%;height:100%}
+body[data-view=title] #hero{height:clamp(170px,30vw,260px)}
+body[data-view=map] #hero,body[data-view=result] #hero{height:clamp(120px,20vw,170px)}
+body[data-view=play] #hero{height:clamp(84px,13vw,120px)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3.5vw,34px);box-shadow:0 20px 50px -30px #000}
+.center{text-align:center}
+.kicker{margin:0 0 6px;color:var(--acc2);font-weight:800;letter-spacing:.04em;font-size:14px}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.05;margin:0 0 12px;font-weight:900;letter-spacing:-.02em;text-wrap:balance;
+  background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:4px 0 16px;font-weight:850;text-wrap:balance}
+h3{font-size:19px;margin:28px 0 10px;text-align:left}
+.lead{color:var(--mute);margin:0 auto 22px;max-width:30em}
+.meta{color:var(--mute);font-size:14px;margin:18px 0 8px}
+.menu{display:grid;gap:12px;max-width:420px;margin:0 auto}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row.c{justify-content:center}.row.sb{justify-content:space-between}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;padding:12px 20px;border-radius:16px;border:0;
+  background:linear-gradient(180deg,var(--acc),color-mix(in srgb,var(--acc) 75%,#000));color:var(--btnink);font-weight:850;font-size:18px;
+  box-shadow:0 5px 0 color-mix(in srgb,var(--acc) 50%,#000),0 12px 24px -10px var(--acc);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--acc) 50%,#000)}
+.btn.big{font-size:22px;min-height:64px}
+.btn.alt{background:linear-gradient(180deg,var(--card2),var(--card));color:var(--ink);border:2px solid var(--line);box-shadow:0 5px 0 var(--line)}
+.btn.alt:active{box-shadow:0 1px 0 var(--line)}
+.btn small{font-size:13px;font-weight:600;color:var(--mute)}
+.ghost{background:transparent;border:2px solid var(--line);border-radius:12px;padding:8px 14px;color:var(--ink);font-weight:700;min-height:44px}
+.ghost.sm{font-size:14px;min-height:40px;padding:6px 12px}
+.ghost:hover{border-color:var(--acc2)}
+.pill{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;color:var(--acc)}
+.how{max-width:480px;margin:16px auto 6px;text-align:left;background:var(--card2);border-radius:14px;padding:10px 16px;font-size:15px;color:var(--mute)}
+.how summary{cursor:pointer;font-weight:800;color:var(--ink)}
+.how ul{margin:8px 0 4px;padding-left:18px}.how b{color:var(--ink)}
+.stars i{font-style:normal;color:var(--line);font-size:18px;letter-spacing:1px}.stars i.on{color:var(--gold);text-shadow:0 0 10px var(--gold)}
+/* 지도 */
+.map{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;counter-reset:n}
+.node{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;row-gap:4px;align-items:center;text-align:left;
+  padding:14px;border-radius:18px;border:2px solid var(--line);background:var(--card2);transition:transform .12s,border-color .12s}
+.node:hover{transform:translateY(-2px);border-color:var(--acc2)}
+.node .ico{grid-row:1/3;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:28px;background:var(--bg2)}
+.node .nm{font-weight:800;line-height:1.25}.node .nm small{display:block;font-size:12px;color:var(--acc2);letter-spacing:.06em}
+.node .stars{grid-column:2}.node .bs{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.node.clear{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+.bossli{grid-column:1/-1}
+.node.boss{background:linear-gradient(120deg,color-mix(in srgb,var(--no) 30%,var(--card2)),var(--card2));border-color:color-mix(in srgb,var(--no) 60%,var(--line))}
+.node.boss .ico{background:color-mix(in srgb,var(--no) 35%,var(--bg2))}
+/* 플레이 */
+.hud{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;margin-bottom:10px}
+.hearts i{font-style:normal;font-size:26px;color:var(--line);margin-right:2px;transition:transform .2s}
+.hearts i.on{color:var(--no);text-shadow:0 0 12px var(--no)}
+.rushlbl{font-weight:800;color:var(--acc)}
+.sc{position:relative;text-align:center;line-height:1}.sc small{display:block;font-size:11px;color:var(--mute);letter-spacing:.1em}.sc b{font-size:26px;font-variant-numeric:tabular-nums}
+.pop{position:absolute;left:50%;top:-6px;transform:translateX(-50%);color:var(--acc);font-weight:900;font-size:20px;animation:pop .9s ease-out forwards;pointer-events:none;white-space:nowrap}
+@keyframes pop{to{transform:translate(-50%,-34px);opacity:0}}
+.cb{font-weight:900;color:var(--acc2);font-size:14px;text-align:right;min-width:84px}.cb b{font-size:24px}
+.cb.hot{color:var(--acc);animation:hot .6s infinite alternate}@keyframes hot{to{text-shadow:0 0 14px var(--acc)}}
+.tbar{position:relative;height:14px;border-radius:7px;background:var(--card2);overflow:hidden;border:1px solid var(--line)}
+.tbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .1s linear}
+.tbar i.low{background:var(--no)}
+.tbar span{position:absolute;right:8px;top:-1px;font-size:11px;font-weight:800;color:var(--ink);text-shadow:0 0 3px #000}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0 12px;min-height:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}.dots i.ok{background:var(--ok)}.dots i.no{background:var(--no)}
+.dots i.cur{outline:2px solid var(--acc);outline-offset:2px}
+.rushc{font-weight:800;color:var(--mute);font-size:14px}
+.qcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3.5vw,30px)}
+.qcard.in{animation:in .35s ease-out}@keyframes in{from{transform:translateY(10px);opacity:0}}
+.qcard.shake{animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.tagrow{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px}
+.tag{font-size:14px;font-weight:800;color:var(--acc2);background:var(--card2);padding:4px 12px;border-radius:999px}
+.qn{font-size:14px;font-weight:800;color:var(--mute);white-space:nowrap}
+.q{font-size:clamp(20px,3vw,25px);font-weight:800;line-height:1.45;margin:4px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;min-height:58px;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:var(--card2);font-size:17px;font-weight:600;
+  transition:transform .08s,border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--acc2);transform:translateY(-1px)}
+.opt .n{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--bg2);font-weight:900;color:var(--acc2)}
+.opts.ox{grid-template-columns:1fr 1fr}
+.opt.o,.opt.x{justify-content:center;font-size:44px;font-weight:900;min-height:96px}
+.opt.o{color:var(--acc2)}.opt.x{color:var(--no)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 22%,var(--card2))}
+.opt.wrong{border-color:var(--no);background:color-mix(in srgb,var(--no) 22%,var(--card2))}
+.opt:disabled{cursor:default}.opt:disabled:not(.right):not(.wrong){opacity:.55}
+.fb{margin-top:16px;padding:16px;border-radius:16px;background:color-mix(in srgb,var(--ok) 14%,var(--card2));border:2px solid color-mix(in srgb,var(--ok) 60%,transparent)}
+.fb.bad{background:color-mix(in srgb,var(--no) 14%,var(--card2));border-color:color-mix(in srgb,var(--no) 60%,transparent)}
+.fb b{display:block;font-size:19px;margin-bottom:4px}.fb u{text-decoration-color:var(--acc);text-underline-offset:4px}
+.fb p{margin:0 0 14px;color:var(--ink);opacity:.92}
+.fb .btn{width:100%}
+.flash{margin-top:14px;text-align:center;font-weight:900;font-size:20px;color:var(--ok)}.flash.bad{color:var(--no)}
+.burst{position:absolute;left:50%;top:50%;pointer-events:none}
+.burst i{position:absolute;width:9px;height:9px;border-radius:2px;background:hsl(var(--h) 95% 62%);animation:bst .85s ease-out forwards}
+@keyframes bst{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+/* 결과 */
+.bigstars .stars i{font-size:46px}
+.big{font-size:clamp(48px,10vw,76px);font-weight:900;line-height:1;margin:8px 0;color:var(--acc)}.big small{font-size:22px;margin-left:4px}
+.rec{color:var(--gold);font-weight:900;margin:4px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 22px}
+.stats div{background:var(--card2);border-radius:14px;padding:12px 6px}.stats b{display:block;font-size:22px}.stats span{font-size:13px;color:var(--mute)}
+.rev{display:grid;gap:10px;text-align:left}
+.rev div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:16px}
+.rev p{margin:6px 0 0;color:var(--mute)}.rev strong{color:var(--ok)}.rev .ex{color:var(--ink);opacity:.85}
+@media(max-width:520px){.hud{grid-template-columns:auto 1fr auto}.cb{grid-column:1/-1;grid-row:2;text-align:center;min-height:0}
+  .opt{font-size:16px}.opt.o,.opt.x{min-height:84px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#city .w{fill:#26305e;transition:fill .5s}
+#city .w.on{fill:#ffd96a;filter:drop-shadow(0 0 4px #ffcf33)}
+#city .bolt{opacity:.25;transition:opacity .3s}
+#city.zap .bolt{opacity:1;filter:drop-shadow(0 0 10px #ffe066)}
+#city.zap .wire{stroke:#ffe066}
+#city.dim{filter:brightness(.55)}
+#city .wire{transition:stroke .3s}
 </style>
 </head>
-<body>
-
-<style>
-.top{background:var(--blue);color:#fff}
-.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;align-items:center}
-.top h1{font-size:clamp(32px,5vw,50px);line-height:1.08;margin:0 0 10px;font-weight:800;text-wrap:balance}
-.top p{margin:0;opacity:.88;max-width:34em}
-.meter{display:flex;gap:18px;margin-top:20px;flex-wrap:wrap;font-weight:700}
-.meter b{font-size:28px;display:block;line-height:1.1}
-.meter span{font-size:14px;opacity:.8;font-weight:500}
-#bulb{width:100%;height:240px;display:block}
-#glow{transition:opacity .5s}
-@media(max-width:600px){.top .wrap{grid-template-columns:1fr}#bulb{height:170px}}
-</style>
-<header class="top band">
-  <div class="wrap">
-    <div>
-      <h1>전구를 밝혀라!<br>전기와 자기 퀴즈</h1>
-      <p>중2 과학 '전기와 자기' 단원 복습 · 정답을 맞힐 때마다 전구에 불이 들어옵니다.</p>
-      <div class="meter" aria-live="polite">
-        <div><b id="mScore">0</b><span>맞힌 문제</span></div>
-        <div><b id="mDone">0 / 0</b><span>푼 문제</span></div>
-        <div><b id="mBright">0%</b><span>전구 밝기</span></div>
-      </div>
-    </div>
-    <svg id="bulb" viewBox="0 0 200 240" aria-hidden="true">
-      <defs>
-        <radialGradient id="g1"><stop offset="0" stop-color="#fff6c2"/><stop offset=".45" stop-color="#ffcf33" stop-opacity=".85"/><stop offset="1" stop-color="#ffcf33" stop-opacity="0"/></radialGradient>
-        <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>
-      </defs>
-      <circle id="glow" cx="100" cy="90" r="95" fill="url(#g1)" opacity="0"/>
-      <path d="M100 18a62 62 0 0 0-36 112c8 7 12 16 12 26v8h48v-8c0-10 4-19 12-26A62 62 0 0 0 100 18z" fill="url(#g2)" stroke="#fff" stroke-width="3"/>
-      <path id="fil" d="M84 160V118l8-14 8 14 8-14 8 14v42" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" opacity=".7"/>
-      <rect x="74" y="164" width="52" height="12" rx="4" fill="#cfd5ff"/><rect x="76" y="178" width="48" height="12" rx="4" fill="#aab3f5"/><rect x="80" y="192" width="40" height="12" rx="4" fill="#cfd5ff"/>
-      <path d="M90 206h20l-4 12h-12z" fill="#14161c"/>
+<body data-view="title">
+<div class="wrap">
+  <div id="hero" aria-hidden="true">
+    <svg id="city" viewBox="0 0 800 240" preserveAspectRatio="xMidYMax slice">
+      <g fill="#fff" opacity=".7"><circle cx="60" cy="30" r="1.5"/><circle cx="210" cy="50" r="1.2"/><circle cx="330" cy="22" r="1.6"/><circle cx="470" cy="44" r="1.1"/><circle cx="560" cy="18" r="1.4"/><circle cx="700" cy="40" r="1.3"/><circle cx="770" cy="20" r="1"/><circle cx="140" cy="14" r="1"/></g>
+      <circle cx="680" cy="52" r="22" fill="#f4f1d0" opacity=".9"/><circle cx="690" cy="46" r="20" fill="#0f1640"/>
+      <path class="wire" d="M0 70 Q200 100 400 72 T800 74" fill="none" stroke="#56609a" stroke-width="2.5"/>
+      <path class="bolt" d="M392 30 l-16 32 h14 l-10 30 28-40 h-15 l12-22z" fill="#ffd23f"/>
+      <g id="bld"></g>
+      <rect x="0" y="232" width="800" height="8" fill="#060918"/>
     </svg>
   </div>
-</header>
-
-<style>
-main{padding-top:28px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 30px -18px rgba(20,30,80,.35)}
-h2{font-size:24px;line-height:1.25;margin:0 0 14px}
-.lbl{font-size:15px;font-weight:700;color:var(--mute);margin:22px 0 10px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{position:relative}
-.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
-.chip span{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:999px;font-weight:600;font-size:16px}
-.chip span::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--mute)}
-.chip input:checked+span{border-color:var(--blue);background:var(--soft)}
-.chip input:checked+span::before{background:var(--lamp);border-color:#d9a400;box-shadow:0 0 0 3px rgba(255,207,51,.35)}
-.chip small{color:var(--mute);font-weight:500}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.btn{min-height:48px;padding:10px 22px;border-radius:12px;border:2px solid var(--blue);background:var(--blue);color:#fff;font-weight:700;font-size:17px}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.hint{font-size:14px;color:var(--mute);margin:14px 0 0}
-.lamps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.lamps i{width:16px;height:16px;border-radius:50%;background:var(--line)}
-.lamps i.on{background:var(--lamp);box-shadow:0 0 8px var(--lamp)}
-.lamps i.off{background:var(--no);opacity:.55}
-.lamps i.cur{outline:2px solid var(--blue);outline-offset:2px}
-.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--blue);background:var(--soft);padding:3px 10px;border-radius:8px;margin-bottom:10px}
-:root[data-theme=dark] .tag{color:#aeb8ff}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:#aeb8ff}}
-.q{font-size:clamp(20px,2.6vw,24px);font-weight:700;line-height:1.45;margin:0 0 18px}
-.fig{margin:0 0 18px;max-width:340px;color:var(--ink)}
-.fig svg{width:100%;height:auto;display:block}
-.opts{display:grid;gap:10px}
-.opts.ox{grid-template-columns:1fr 1fr}
-.opt{display:flex;gap:12px;align-items:center;text-align:start;min-height:56px;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:var(--card);font-size:17px;transition:border-color .15s,background .15s}
-.opt:hover:not(:disabled){border-color:var(--blue)}
-.opt .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:800;font-size:15px}
-.opts.ox .opt{justify-content:center;font-size:34px;font-weight:800;min-height:84px}
-.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
-.opt.wrong{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,var(--card))}
-.opt:disabled{cursor:default}
-.fb{margin-top:18px;padding:16px 18px;border-radius:14px;border-left:6px solid var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--card))}
-.fb.bad{border-color:var(--no);background:color-mix(in srgb,var(--no) 8%,var(--card))}
-.fb b{display:block;font-size:18px;margin-bottom:4px}
-.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
-.big{font-size:clamp(44px,8vw,72px);font-weight:800;line-height:1;margin:6px 0 4px}
-.bars{display:grid;gap:10px;margin:18px 0}
-.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
-.bar .tr{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
-.bar .tr div{height:100%;background:var(--lamp)}
-.bar em{font-style:normal;text-align:right;white-space:nowrap;font-weight:700}
-.rev{display:grid;gap:12px;margin-top:10px}
-.rev div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:16px}
-.rev p{margin:4px 0 0;color:var(--mute)}
-.rev strong{color:var(--ok)}
-@media(max-width:600px){.bar{grid-template-columns:1fr 3.5em}.bar .tr{grid-column:1/-1;grid-row:2}}
-</style>
-<main class="band" style="padding-top:28px">
-  <div class="wrap">
-    <section class="card" id="setup">
-      <h2>무엇을 복습할까요?</h2>
-      <div class="lbl">주제 고르기 (여러 개 선택 가능)</div>
-      <div class="chips" id="topics"></div>
-      <div class="lbl">문제 수</div>
-      <div class="chips" id="counts"></div>
-      <div class="row" style="margin-top:26px">
-        <button class="btn" id="startBtn">퀴즈 시작</button>
-        <button class="btn ghost" id="allBtn">전체 주제 선택</button>
-      </div>
-      <p class="hint">키보드: 숫자 1~4(또는 O/X 키)로 답 고르기, Enter로 다음 문제</p>
-    </section>
-
-    <section class="card" id="quiz" hidden>
-      <div class="lamps" id="lamps"></div>
-      <span class="tag" id="qTag"></span>
-      <p class="q" id="qText"></p>
-      <div class="fig" id="qFig" hidden></div>
-      <div class="opts" id="qOpts"></div>
-      <div id="qFb" aria-live="polite"></div>
-      <div class="nav">
-        <button class="btn ghost" id="quitBtn">그만하고 결과 보기</button>
-        <button class="btn" id="nextBtn" disabled>다음 문제</button>
-      </div>
-    </section>
-
-    <section class="card" id="result" hidden>
-      <h2 id="rTitle"></h2>
-      <div class="big" id="rScore"></div>
-      <p id="rMsg" style="margin:0;color:var(--mute)"></p>
-      <div class="bars" id="rBars"></div>
-      <div class="row">
-        <button class="btn" id="retryWrong">틀린 문제만 다시 풀기</button>
-        <button class="btn ghost" id="again">같은 설정으로 새로 풀기</button>
-        <button class="btn ghost" id="home">처음으로</button>
-      </div>
-      <div class="lbl" id="rRevH">틀린 문제 다시 보기</div>
-      <div class="rev" id="rRev"></div>
-    </section>
-  </div>
-</main>
-
+  <main id="app"></main>
+</div>
 <script>
-{
-const T=['전기력과 대전','정전기 유도','전류와 전압','저항과 옴의 법칙','직렬과 병렬 연결','전류의 자기 작용'];
-const OX=['O','X'];
-const F={
-series:`<svg viewBox="0 0 260 130" role="img" aria-label="12 V 전원에 2 Ω, 4 Ω 저항이 직렬로 연결된 회로"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M30 30H230V100H30Z"/></g><rect x="112" y="90" width="30" height="20" style="fill:var(--card)"/><g stroke="currentColor"><path d="M122 84v32" stroke-width="3"/><path d="M134 92v16" stroke-width="6"/></g><g style="fill:var(--card)" stroke="currentColor" stroke-width="3"><rect x="68" y="20" width="48" height="20" rx="3"/><rect x="148" y="20" width="48" height="20" rx="3"/></g><g fill="currentColor" font-size="15" font-weight="700" text-anchor="middle"><text x="92" y="14">2 Ω</text><text x="172" y="14">4 Ω</text><text x="128" y="128">12 V</text></g></svg>`,
-parallel:`<svg viewBox="0 0 260 160" role="img" aria-label="6 V 전원에 3 Ω, 6 Ω 저항이 병렬로 연결된 회로"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M30 30H230M30 80H230M30 30V135H230V30"/></g><rect x="112" y="125" width="30" height="20" style="fill:var(--card)"/><g stroke="currentColor"><path d="M122 119v32" stroke-width="3"/><path d="M134 127v16" stroke-width="6"/></g><g style="fill:var(--card)" stroke="currentColor" stroke-width="3"><rect x="106" y="20" width="48" height="20" rx="3"/><rect x="106" y="70" width="48" height="20" rx="3"/></g><g fill="currentColor" font-size="15" font-weight="700" text-anchor="middle"><text x="130" y="14">3 Ω</text><text x="130" y="64">6 Ω</text><text x="180" y="122">6 V</text></g></svg>`
-};
-const Q=[
-// 0 전기력과 대전
-{t:0,q:'서로 다른 두 물체를 마찰할 때 한 물체에서 다른 물체로 이동하는 입자는?',o:['원자핵','전자','양성자','중성자'],a:1,e:'마찰하면 원자핵은 움직이지 않고 전자만 이동합니다. 전자를 잃은 물체는 (+)전하, 얻은 물체는 (-)전하를 띱니다.'},
-{t:0,q:'털가죽으로 플라스틱 막대를 문질렀더니 플라스틱 막대가 (-)전하를 띠었다. 털가죽은 어떻게 되었을까?',o:['전자를 얻어 (-)전하를 띤다','전자를 잃어 (+)전하를 띤다','원자핵을 잃어 (-)전하를 띤다','전하를 띠지 않는다'],a:1,e:'전자가 털가죽에서 플라스틱 막대로 이동했습니다. 전자를 잃은 털가죽은 (+)전하를 띱니다.'},
-{t:0,q:'(+)전하와 (-)전하 사이에는 서로 밀어내는 힘이 작용한다.',o:OX,a:1,e:'다른 종류의 전하 사이에는 끌어당기는 힘(인력), 같은 종류의 전하 사이에는 밀어내는 힘(척력)이 작용합니다.'},
-{t:0,q:'물체가 전기를 띠는 현상을 무엇이라고 할까?',o:['대전','방전','유도','저항'],a:0,e:'물체가 전기를 띠는 현상을 대전, 전기를 띤 물체를 대전체라고 합니다.'},
-{t:0,q:'물체 A와 B를 마찰했더니 A는 (+)전하, B는 (-)전하를 띠었다. 전자는 어느 쪽으로 이동했을까?',o:['A → B','B → A','양쪽으로 같은 수만큼','이동하지 않았다'],a:0,e:'(-)전하를 띤 B가 전자를 얻었으므로 전자는 A에서 B로 이동했습니다.'},
-{t:0,q:'대전된 두 물체 사이의 전기력에 대한 설명으로 옳은 것은?',o:['두 물체 사이의 거리가 가까울수록 전기력이 커진다','전하의 양이 많을수록 전기력이 작아진다','전기력은 서로 닿아 있을 때만 작용한다','같은 종류의 전하끼리는 끌어당긴다'],a:0,e:'전기력은 두 물체의 전하량이 많을수록, 거리가 가까울수록 커집니다. 떨어져 있어도 작용합니다.'},
-{t:0,q:'마찰 전기가 생긴 뒤에도 두 물체 전체의 전하량의 합은 마찰 전과 같다.',o:OX,a:0,e:'전자가 한 물체에서 다른 물체로 옮겨 갔을 뿐 새로 생기거나 사라지지 않았으므로 전체 전하량은 그대로입니다.'},
+window.GAME={
+id:'electricity-magnetism',
+kicker:'중2 과학 Ⅶ. 전기와 자기 · 퀴즈 어드벤처',
+title:'전기 도시를 밝혀라!',
+story:'정전으로 깜깜해진 전기 도시! 문제를 맞힐 때마다 도시 창문에 불이 하나씩 켜져요. 모든 스테이지를 깨고 도시를 환하게 밝혀 보세요.',
+bossIcon:'👾',bossName:'정전 대마왕과의 대결',
+failText:'정전! 하트가 모두 사라졌어요',clearText:'스테이지 클리어!',perfectText:'완벽해요! 도시가 환해졌어요',
+stages:[{icon:'🎈',name:'마찰 전기'},{icon:'🥫',name:'정전기 유도'},{icon:'🔋',name:'전류와 전압'},{icon:'📈',name:'전류·전압·저항의 관계'},
+  {icon:'🔌',name:'저항의 연결'},{icon:'💡',name:'전기 에너지의 전환'},{icon:'🧭',name:'전류가 만드는 자기장'},{icon:'⚙️',name:'코일이 받는 힘'}],
+Q:[
+// 0 마찰 전기
+[0,'서로 다른 두 물체를 마찰할 때 한 물체에서 다른 물체로 이동하는 것은?',['전자','원자핵','(+)전하를 띤 입자','원자 전체'],0,'서로 다른 두 물체를 마찰하면 (-)전하를 띤 전자가 한 물체에서 다른 물체로 이동해요. 원자핵은 이동하지 않아요.'],
+[0,'털가죽으로 빨대를 문지르면 털가죽에서 빨대로 전자가 이동한다. 마찰한 후 빨대가 띠는 전기는?',['(-)전기','(+)전기','전기를 띠지 않는다','(+)전기와 (-)전기를 번갈아 띤다'],0,'전자를 얻은 빨대는 (-)전기를 띠고, 전자를 잃은 털가죽은 (+)전기를 띠어요.'],
+[0,'같은 상황에서 마찰한 후 털가죽이 띠는 전기는?',['(+)전기','(-)전기','전기를 띠지 않는다','빨대와 같은 종류의 전기'],0,'털가죽은 전자를 잃었기 때문에 (+)전기를 띠어요.'],
+[0,'전자를 잃은 물체는 (-)전기를 띤다.',0,1,'전자를 잃은 물체는 (+)전기, 전자를 얻은 물체는 (-)전기를 띠어요.'],
+[0,'물체가 전기를 띠는 현상을 무엇이라고 할까?',['대전','정전기 유도','전류','전압'],0,'물체가 전기를 띠는 현상을 대전, 대전된 물체를 대전체라고 해요.'],
+[0,'대전된 두 물체 사이에 작용하는 힘은?',['전기력','자기력','마찰력','중력'],0,'대전된 두 물체 사이에 작용하는 힘을 전기력이라고 해요.'],
+[0,'같은 종류의 전기를 띤 두 물체 사이에는 서로 밀어내는 방향으로 전기력이 작용한다.',0,0,'같은 종류의 전기끼리는 밀어내고, 다른 종류의 전기끼리는 끌어당겨요.'],
+[0,'털가죽으로 문지른 빨대에 털가죽으로 문지른 또 다른 빨대를 가까이 가져가면?',['빨대가 밀려난다','빨대가 끌려 온다','아무 변화가 없다','두 빨대가 모두 중성이 된다'],0,'두 빨대는 같은 종류의 전기를 띠므로 서로 밀어내는 방향으로 전기력이 작용해요.'],
+[0,'원자로 이루어진 물체가 마찰하기 전 보통 전기적으로 중성인 까닭은?',['(+)전하의 양과 (-)전하의 양이 같아서','전자가 하나도 없어서','원자핵이 없어서','전자가 멈춰 있어서'],0,'원자의 중심에는 (+)전하를 띠는 원자핵, 주위에는 (-)전하를 띠는 전자가 있어요. 두 전하의 양이 같아 중성이에요.'],
 // 1 정전기 유도
-{t:1,q:'대전되지 않은 금속 막대의 한쪽 끝에 (-)대전체를 가까이 하였다. 대전체와 가까운 쪽 끝은 어떤 전하를 띨까?',o:['(+)전하','(-)전하','전하를 띠지 않는다','(+)와 (-)를 번갈아 띤다'],a:0,e:'(-)대전체가 금속 속 전자를 밀어내 전자가 먼 쪽으로 이동합니다. 그래서 가까운 쪽은 (+), 먼 쪽은 (-)전하를 띱니다. 이것이 정전기 유도입니다.'},
-{t:1,q:'대전되지 않은 검전기의 금속판에 (-)대전체를 가까이 하면 금속박은?',o:['오므라든다','벌어지고 (+)전하를 띤다','벌어지고 (-)전하를 띤다','아무 변화가 없다'],a:2,e:'전자가 금속판에서 금속박 쪽으로 밀려 내려가 두 장의 금속박이 모두 (-)전하를 띠고, 서로 밀어내어 벌어집니다.'},
-{t:1,q:'검전기로 알아볼 수 없는 것은?',o:['물체의 대전 여부','대전된 전하의 양 비교','대전체의 질량','대전된 전하의 종류(대전된 검전기 이용)'],a:2,e:'검전기로는 대전 여부, 전하량의 많고 적음, (미리 대전시킨 검전기를 쓰면) 전하의 종류를 알 수 있습니다. 질량은 알 수 없습니다.'},
-{t:1,q:'정전기 유도는 대전체를 금속에 직접 접촉시켜야만 일어난다.',o:OX,a:1,e:'대전체를 가까이 가져가기만 해도 전기력 때문에 금속 속 전자가 이동하여 정전기 유도가 일어납니다.'},
-{t:1,q:'(+)대전체를 대전되지 않은 검전기에 가까이 할 때, 금속판에서 일어나는 일로 옳은 것은?',o:['금속박의 전자가 금속판 쪽으로 끌려 올라간다','금속판의 전자가 금속박 쪽으로 내려간다','(+)전하가 금속판으로 이동해 온다','금속판의 원자핵이 금속박으로 이동한다'],a:0,e:'(+)대전체가 전자를 끌어당겨 전자가 금속판으로 올라갑니다. 금속판은 (-), 전자를 잃은 금속박은 (+)전하를 띠어 벌어집니다.'},
-{t:1,q:'대전된 검전기에 대전체를 가까이 했더니 금속박이 더 벌어졌다. 이때 대전체의 전하는 검전기와 어떤 관계일까?',o:['같은 종류의 전하','다른 종류의 전하','전하를 띠지 않음','알 수 없음'],a:0,e:'같은 종류의 전하를 가까이 하면 전자가 금속박 쪽으로 더 몰리거나 더 빠져나가 금속박의 전하량이 늘어나므로 더 벌어집니다. 다른 종류이면 오므라듭니다.'},
+[1,'대전되지 않은 알루미늄 깡통에 (-)대전체를 가까이 가져가면, 대전체와 가까운 쪽은 어떤 전기를 띨까?',['(+)전기','(-)전기','전기를 띠지 않는다','대전체와 같은 종류의 전기'],0,'깡통 속 전자가 밀려나 먼 쪽으로 이동해요. 그래서 가까운 쪽은 (+)전기, 먼 쪽은 (-)전기를 띠어요.'],
+[1,'같은 상황에서 알루미늄 깡통 속 전자는 어느 쪽으로 이동할까?',['대전체에서 먼 쪽','대전체와 가까운 쪽','대전체 속으로','이동하지 않는다'],0,'(-)대전체가 전자를 밀어내는 방향으로 전기력이 작용해서 전자가 먼 쪽으로 이동해요.'],
+[1,'(-)대전체를 대전되지 않은 알루미늄 깡통에 가까이 가져가면 깡통은 어떻게 움직일까?',['대전체 쪽으로 끌려 온다','대전체에서 밀려난다','움직이지 않는다','제자리에서 회전만 한다'],0,'가까운 쪽이 대전체와 다른 종류의 전기를 띠므로 서로 끌어당기는 방향으로 전기력이 작용해요.'],
+[1,'정전기 유도: 금속 물체에서 대전체와 가까운 쪽은 대전체와 (㉠) 종류, 먼 쪽은 (㉡) 종류의 전기를 띤다.',['㉠ 다른, ㉡ 같은','㉠ 같은, ㉡ 다른','㉠ 같은, ㉡ 같은','㉠ 다른, ㉡ 다른'],0,'가까운 쪽은 대전체와 다른 종류, 먼 쪽은 대전체와 같은 종류의 전기를 띠어요. 이것이 정전기 유도예요.'],
+[1,'정전기 유도가 일어나려면 대전체를 금속 물체에 반드시 닿게 해야 한다.',0,1,'대전체를 가까이 가져가기만 해도 전기력 때문에 금속 속 전자가 이동해서 정전기 유도가 일어나요.'],
+[1,'금속에서 정전기 유도가 잘 일어나는 까닭은?',['자유롭게 움직일 수 있는 전자가 많아서','원자핵이 자유롭게 움직여서','(+)전하만 가지고 있어서','전기를 띠지 않아서'],0,'알루미늄 같은 금속에는 자유롭게 움직일 수 있는 전자가 많이 있어요.'],
+[1,'대전되지 않은 금속 막대에 (+)대전체를 가까이 가져가면, 대전체에서 먼 쪽은 어떤 전기를 띨까?',['(+)전기','(-)전기','전기를 띠지 않는다','알 수 없다'],0,'전자가 (+)대전체 쪽으로 끌려와 가까운 쪽은 (-)전기, 먼 쪽은 대전체와 같은 (+)전기를 띠어요.'],
+[1,'대전된 풍선을 알루미늄박에 가까이 가져가면 알루미늄박이 풍선 쪽으로 끌려 오는 까닭은?',['정전기 유도로 가까운 쪽이 풍선과 다른 종류의 전기를 띠어서','풍선이 자석으로 변해서','알루미늄박이 풍선과 같은 종류의 전기만 띠어서','풍선 속 공기가 빨아들여서'],0,'정전기 유도로 가까운 쪽이 풍선과 다른 종류의 전기를 띠고, 서로 끌어당기는 전기력이 작용해요.'],
 // 2 전류와 전압
-{t:2,q:'전지를 연결한 회로에서 전류의 방향과 전자의 이동 방향을 옳게 짝지은 것은?',o:['전류: (+)극→(-)극, 전자: (-)극→(+)극','전류: (-)극→(+)극, 전자: (+)극→(-)극','둘 다 (+)극→(-)극','둘 다 (-)극→(+)극'],a:0,e:'전류는 전지의 (+)극에서 (-)극 쪽으로 흐른다고 약속했고, 실제 전자는 반대로 (-)극에서 (+)극 쪽으로 이동합니다.'},
-{t:2,q:'300 mA는 몇 A일까?',o:['0.03 A','0.3 A','3 A','30 A'],a:1,e:'1 A = 1000 mA 이므로 300 mA = 0.3 A 입니다.'},
-{t:2,q:'전류계와 전압계를 회로에 연결하는 방법으로 옳은 것은?',o:['전류계: 직렬, 전압계: 병렬','전류계: 병렬, 전압계: 직렬','둘 다 직렬','둘 다 병렬'],a:0,e:'전류계는 측정하려는 부분에 직렬로, 전압계는 측정하려는 부분에 병렬로 연결합니다.'},
-{t:2,q:'전류의 세기를 예상할 수 없을 때, 전류계의 (-)단자는 처음에 어디에 연결해야 할까?',o:['가장 작은 값의 단자(50 mA)','중간 값의 단자(500 mA)','가장 큰 값의 단자(5 A)','아무 단자나 괜찮다'],a:2,e:'전류계가 손상되지 않도록 가장 큰 값의 단자부터 연결하고, 바늘이 조금만 움직이면 작은 값의 단자로 옮겨 정밀하게 측정합니다.'},
-{t:2,q:'물의 흐름 모형에서 "펌프"에 해당하는 것은?',o:['전구','전선','전지(전압)','전류'],a:2,e:'펌프는 물을 높이 올려 흐르게 하므로 전류를 흐르게 하는 전지(전압)에 해당합니다. 물레방아는 전구, 수로는 전선, 물의 흐름은 전류에 해당합니다.'},
-{t:2,q:'전류가 흐르지 않는 도선 속 전자는 제자리에 가만히 멈춰 있다.',o:OX,a:1,e:'전류가 흐르지 않을 때 전자는 여러 방향으로 무질서하게 움직입니다. 전지를 연결하면 전자가 한쪽 방향으로 이동하면서 전류가 흐릅니다.'},
-{t:2,q:'전압에 대한 설명으로 옳은 것은?',o:['단위는 A(암페어)이다','전류를 흐르게 하는 능력이다','전압계는 회로에 직렬로 연결한다','전압이 클수록 전류가 약해진다'],a:1,e:'전압은 회로에 전류를 흐르게 하는 능력이며 단위는 V(볼트)입니다. 같은 저항이라면 전압이 클수록 전류가 세집니다.'},
-// 3 저항과 옴의 법칙
-{t:3,q:'전기 저항이 생기는 까닭으로 가장 알맞은 것은?',o:['이동하는 전자가 원자와 충돌하기 때문','도선의 원자핵이 이동하기 때문','전지의 전압이 줄어들기 때문','전류가 (+)극으로 흐르기 때문'],a:0,e:'도선 속을 이동하는 전자가 원자와 충돌하여 전자의 흐름이 방해받기 때문에 저항이 생깁니다.'},
-{t:3,q:'같은 물질로 된 니크롬선의 저항을 가장 크게 하려면?',o:['짧고 굵게','짧고 가늘게','길고 굵게','길고 가늘게'],a:3,e:'저항은 도선의 길이가 길수록 커지고, 단면적이 클수록(굵을수록) 작아집니다. 따라서 길고 가는 선의 저항이 가장 큽니다.'},
-{t:3,q:'저항이 2 Ω인 니크롬선 양 끝에 6 V의 전압을 걸었다. 흐르는 전류의 세기는?',o:['0.33 A','3 A','8 A','12 A'],a:1,e:'옴의 법칙 I = V ÷ R = 6 V ÷ 2 Ω = 3 A 입니다.'},
-{t:3,q:'어떤 전구에 12 V를 걸었더니 0.5 A의 전류가 흘렀다. 전구의 저항은?',o:['6 Ω','12.5 Ω','24 Ω','60 Ω'],a:2,e:'R = V ÷ I = 12 V ÷ 0.5 A = 24 Ω 입니다.'},
-{t:3,q:'3 Ω인 저항에 0.2 A의 전류가 흐를 때, 저항 양 끝의 전압은?',o:['0.6 V','1.5 V','3.2 V','15 V'],a:0,e:'V = I × R = 0.2 A × 3 Ω = 0.6 V 입니다.'},
-{t:3,q:'전압이 일정할 때 저항을 2배로 하면 전류의 세기는 어떻게 될까?',o:['2배가 된다','4배가 된다','1/2배가 된다','변하지 않는다'],a:2,e:'전압이 일정하면 전류는 저항에 반비례하므로 저항이 2배가 되면 전류는 1/2배가 됩니다.'},
-{t:3,q:'가로축이 전압, 세로축이 전류인 그래프에서 기울기가 큰 니크롬선일수록 저항이 작다.',o:OX,a:0,e:'이 그래프의 기울기는 전류 ÷ 전압 = 1/저항 입니다. 기울기가 클수록 같은 전압에서 전류가 많이 흐르므로 저항이 작습니다.'},
-{t:3,q:'옴의 법칙에 따르면 저항이 일정할 때 전류의 세기는 전압에 비례한다.',o:OX,a:0,e:'V = IR 에서 R이 일정하면 전압이 2배, 3배가 될 때 전류도 2배, 3배가 됩니다.'},
-// 4 직렬과 병렬
-{t:4,q:'그림과 같이 2 Ω과 4 Ω 저항을 12 V 전원에 직렬로 연결했다. 회로에 흐르는 전류는?',fig:'series',o:['1 A','2 A','3 A','6 A'],a:1,e:'직렬 연결의 전체 저항은 2 Ω + 4 Ω = 6 Ω 이므로 I = 12 V ÷ 6 Ω = 2 A 입니다.'},
-{t:4,q:'같은 회로(2 Ω, 4 Ω 직렬, 12 V)에서 4 Ω 저항에 걸리는 전압은?',fig:'series',o:['4 V','6 V','8 V','12 V'],a:2,e:'두 저항에 모두 2 A가 흐르므로 4 Ω에 걸리는 전압은 2 A × 4 Ω = 8 V 입니다. 2 Ω에는 4 V가 걸려 합이 12 V가 됩니다.'},
-{t:4,q:'그림과 같이 3 Ω과 6 Ω 저항을 6 V 전원에 병렬로 연결했다. 전원에서 나오는 전체 전류는?',fig:'parallel',o:['1 A','2 A','3 A','4 A'],a:2,e:'병렬 연결에서는 각 저항에 6 V가 걸립니다. 3 Ω에 2 A, 6 Ω에 1 A가 흐르므로 전체 전류는 3 A 입니다.'},
-{t:4,q:'저항을 직렬로 연결했을 때 각 저항에 흐르는 전류의 세기는 모두 같다.',o:OX,a:0,e:'직렬 연결은 전류가 지나는 길이 하나뿐이므로 각 저항에 흐르는 전류의 세기가 같습니다. 전압은 저항에 비례하여 나누어 걸립니다.'},
-{t:4,q:'저항을 병렬로 연결했을 때 같은 것은?',o:['각 저항에 흐르는 전류','각 저항에 걸리는 전압','각 저항의 크기','각 저항에서 전자의 수'],a:1,e:'병렬 연결에서는 각 저항 양 끝이 전원에 똑같이 연결되므로 걸리는 전압이 같습니다. 전류는 저항에 반비례하여 나뉩니다.'},
-{t:4,q:'가정에서 전기 기구를 병렬로 연결하는 가장 큰 까닭은?',o:['전체 저항을 크게 하려고','기구 하나를 꺼도 나머지는 계속 쓸 수 있으려고','각 기구에 흐르는 전류를 같게 하려고','전선을 적게 쓰려고'],a:1,e:'병렬 연결은 각 기구에 같은 전압(220 V)이 걸리고, 하나를 끄거나 고장 나도 다른 기구를 계속 사용할 수 있습니다.'},
-{t:4,q:'전구 3개를 직렬로 연결한 회로에서 전구 1개를 빼면 나머지 전구는?',o:['더 밝아진다','그대로 켜져 있다','모두 꺼진다','하나만 꺼진다'],a:2,e:'직렬 연결은 전류의 길이 하나뿐이라 한 곳이 끊어지면 회로 전체에 전류가 흐르지 않아 모두 꺼집니다.'},
-{t:4,q:'멀티탭 하나에 전기 기구를 많이 꽂아 동시에 사용하면 전체 저항이 작아져 멀티탭에 흐르는 전체 전류가 커지므로 위험하다.',o:OX,a:0,e:'병렬로 연결된 기구가 늘어날수록 전체 저항은 작아지고 전체 전류는 커집니다. 전선이 과열되어 화재가 날 수 있습니다.'},
-// 5 전류의 자기 작용
-{t:5,q:'자기장의 방향은 어떻게 정할까?',o:['나침반 S극이 가리키는 방향','나침반 N극이 가리키는 방향','전자가 이동하는 방향','항상 북쪽'],a:1,e:'자기장 속에 놓인 나침반 자침의 N극이 가리키는 방향을 그 지점의 자기장 방향으로 정합니다.'},
-{t:5,q:'자석 주위의 자기력선에 대한 설명으로 옳은 것은?',o:['S극에서 나와 N극으로 들어간다','N극에서 나와 S극으로 들어간다','서로 교차하기도 한다','촘촘할수록 자기장이 약하다'],a:1,e:'자기력선은 N극에서 나와 S극으로 들어가며, 서로 교차하지 않고, 촘촘할수록 자기장이 셉니다.'},
-{t:5,q:'직선 도선에 전류가 흐를 때 도선 주위에 생기는 자기장의 모양은?',o:['도선과 나란한 직선','도선을 중심으로 한 동심원','도선의 한쪽에만 생긴다','자기장이 생기지 않는다'],a:1,e:'오른손 엄지를 전류 방향으로 하고 도선을 감아쥐면, 네 손가락이 감기는 방향으로 동심원 모양의 자기장이 생깁니다.'},
-{t:5,q:'코일에 흐르는 전류의 방향으로 오른손 네 손가락을 감아쥐면, 엄지손가락이 가리키는 방향은?',o:['코일 내부 자기장의 방향(N극 쪽)','전자의 이동 방향','코일이 받는 힘의 방향','코일 내부 자기장의 S극 쪽'],a:0,e:'코일에서는 네 손가락을 전류 방향으로 감아쥘 때 엄지가 가리키는 쪽이 코일 내부 자기장의 방향이며, 그쪽이 N극이 됩니다.'},
-{t:5,q:'전자석의 세기를 세게 하는 방법이 아닌 것은?',o:['코일에 흐르는 전류를 세게 한다','코일을 더 많이 감는다','코일 속에 철심을 넣는다','전류의 방향을 반대로 바꾼다'],a:3,e:'전류의 방향을 바꾸면 자기장의 방향(N극과 S극)만 바뀌고 세기는 변하지 않습니다.'},
-{t:5,q:'자기장 속에서 전류가 흐르는 도선이 받는 힘의 방향을 오른손으로 찾을 때, 손바닥이 향하는 방향은?',o:['전류의 방향','자기장의 방향','도선이 받는 힘의 방향','전자의 이동 방향'],a:2,e:'오른손을 펴서 엄지는 전류 방향, 네 손가락은 자기장 방향으로 맞추면 손바닥이 향하는 방향이 힘의 방향입니다.'},
-{t:5,q:'자기장 속 도선에 흐르는 전류의 방향을 반대로 바꾸면, 도선이 받는 힘의 방향도 반대가 된다.',o:OX,a:0,e:'전류 방향이나 자기장 방향 중 하나를 반대로 하면 힘의 방향도 반대가 됩니다.'},
-{t:5,q:'전류가 흐르는 도선을 자기장 방향과 나란하게 놓았을 때, 도선이 받는 힘은?',o:['가장 크다','0이다(힘을 받지 않는다)','자기장 방향으로 받는다','전류 방향으로 받는다'],a:1,e:'도선이 받는 힘은 전류와 자기장이 수직일 때 가장 크고, 나란할 때는 힘을 받지 않습니다.'},
-{t:5,q:'전동기의 원리를 이용한 기구가 아닌 것은?',o:['선풍기','세탁기','전기다리미','전기 자동차의 바퀴 구동 장치'],a:2,e:'전동기는 자기장 속 코일이 받는 힘으로 회전합니다. 전기다리미는 전류의 열작용을 이용합니다.'},
-{t:5,q:'스피커는 자기장 속에서 전류가 흐르는 코일이 받는 힘을 이용하여 진동판을 떨리게 한다.',o:OX,a:0,e:'스피커 속 코일에 변하는 전류가 흐르면 자석의 자기장 속에서 힘을 받아 진동판이 진동하며 소리가 납니다.'}
-];
-const $=id=>document.getElementById(id);
+[2,'전하의 흐름을 무엇이라고 할까?',['전류','전압','저항','전력'],0,'전기 회로를 따라 전자들이 이동하는 것과 같은 전하의 흐름을 전류라고 해요.'],
+[2,'스위치가 열려 있어 전류가 흐르지 않을 때 전선 속 전자는?',['불규칙하게 움직인다','모두 멈춰 있다','한 방향으로 이동한다','전선 밖으로 빠져나간다'],0,'스위치가 열려 있으면 전자들이 불규칙하게 움직여요. 스위치를 닫으면 일정한 방향으로 움직여 전류가 흘러요.'],
+[2,'전류가 흐를 때 전자는 전지의 어느 극 쪽으로 이동할까?',['(+)극 쪽','(-)극 쪽','양쪽 극으로 번갈아','이동하지 않는다'],0,'전류가 흐를 때 전자는 전지의 (+)극 쪽으로 이동해요.'],
+[2,'전류의 방향은 실제로 전자가 이동하는 방향과 같다.',0,1,'전류의 방향은 과거에 (+)전하의 이동 방향으로 정해져서 실제 전자의 이동 방향과 반대예요.'],
+[2,'전류의 단위는?',['A(암페어)','V(볼트)','Ω(옴)','W(와트)'],0,'전류의 단위는 A(암페어)예요. 1 A = 1000 mA예요.'],
+[2,'500 mA는 몇 A일까?',['0.5 A','5 A','50 A','0.05 A'],0,'1 A = 1000 mA이므로 500 mA = 0.5 A예요.'],
+[2,'전기 회로에서 전류를 흐르게 하는 능력은?',['전압','전류','저항','소비 전력'],0,'전류를 흐르게 하는 능력을 전압이라고 해요. 단위는 V(볼트)예요.'],
+[2,'물의 흐름에 비유할 때, 물을 퍼 올려 계속 흐르게 하는 펌프에 해당하는 것은?',['전지','전구','전선','스위치'],0,'펌프가 물의 높이 차를 만들어 물을 계속 흐르게 하듯, 전지는 전압을 유지해 전류가 계속 흐르게 해요.'],
+[2,'전압의 단위는?',['V(볼트)','A(암페어)','Ω(옴)','W(와트)'],0,'전압의 단위는 V(볼트)예요.'],
+// 3 전류·전압·저항
+[3,'전류의 흐름을 방해하는 정도를 무엇이라고 할까?',['저항','전압','전류','전력'],0,'전류의 흐름을 방해하는 정도를 전기 저항 또는 저항이라고 해요. 단위는 Ω(옴)이에요.'],
+[3,'저항이 일정한 니크롬선에 걸어 준 전압을 2배로 하면 전류의 세기는?',['2배가 된다','1/2배가 된다','4배가 된다','변하지 않는다'],0,'전류의 세기는 전압에 비례해요. 전압을 2배, 3배로 하면 전류도 2배, 3배가 돼요.'],
+[3,'같은 전압이 걸릴 때 저항이 클수록 전류의 세기는?',['작아진다','커진다','변하지 않는다','0이 된다'],0,'전류의 세기는 저항에 반비례해요.'],
+[3,'저항이 2 Ω인 니크롬선에 6 V의 전압을 걸면 흐르는 전류의 세기는?',['3 A','12 A','0.3 A','8 A'],0,'옴의 법칙에서 전류 = 전압 ÷ 저항 = 6 V ÷ 2 Ω = 3 A예요.'],
+[3,'어떤 니크롬선에 12 V를 걸었더니 3 A의 전류가 흘렀다. 저항은?',['4 Ω','36 Ω','15 Ω','0.25 Ω'],0,'저항 = 전압 ÷ 전류 = 12 V ÷ 3 A = 4 Ω이에요.'],
+[3,'저항이 5 Ω인 물체에 2 A의 전류가 흐를 때 걸린 전압은?',['10 V','2.5 V','7 V','0.4 V'],0,'전압 = 전류 × 저항 = 2 A × 5 Ω = 10 V예요.'],
+[3,'1 Ω은 1 V의 전압을 걸었을 때 1 A의 전류가 흐르는 저항의 크기이다.',0,0,'교과서의 저항 단위 정의 그대로예요.'],
+[3,'회로에 흐르는 전류의 세기는 전압에 비례하고 저항에 반비례한다. 이 관계를 무엇이라고 할까?',['옴의 법칙','정전기 유도','에너지 효율','전동기의 원리'],0,'이 관계를 옴의 법칙이라고 해요. 저항의 단위 Ω(옴)도 과학자 옴의 이름에서 왔어요.'],
+[3,'저항이 작아서 전류가 잘 흐르는 물질(도체)은?',['철','유리','플라스틱','종이'],0,'금, 은, 철처럼 저항이 작아 전류가 잘 흐르는 물질이 도체예요. 유리, 플라스틱, 종이는 부도체예요.'],
+[3,'전기 기구를 만질 때 쓰는 절연 장갑에 활용하는 물질은?',['부도체','도체','초전도체','금속'],0,'절연 장갑은 전류가 잘 흐르지 않는 부도체로 만들어요.'],
+[3,'순수한 상태에서는 전류가 잘 흐르지 않지만, 특정 조건이 되면 전류가 흐르는 물질은?',['반도체','도체','부도체','초전도체'],0,'이런 물질이 반도체예요. 대표적인 반도체 물질인 규소는 컴퓨터, 휴대 전화 부품을 만드는 데 쓰여요.'],
+// 4 저항의 연결
+[4,'같은 전구 두 개를 직렬로 연결하면 각 전구의 밝기는 전구 한 개를 연결할 때보다?',['어둡다','밝다','같다','꺼진다'],0,'직렬로 연결하면 회로의 전체 저항이 커져서 흐르는 전류의 세기가 작아져요.'],
+[4,'같은 전구 두 개를 병렬로 연결하면 각 전구의 밝기는 전구 한 개를 연결할 때보다?',['같다','어둡다','밝다','꺼진다'],0,'병렬로 연결하면 각 전구에 전구 한 개일 때와 같은 전압이 걸려 같은 세기의 전류가 흘러요.'],
+[4,'저항을 직렬로 연결하는 수를 늘리면?',['전체 저항이 커지고 전류의 세기가 작아진다','전체 저항이 작아지고 전류의 세기가 커진다','전체 저항과 전류 모두 커진다','아무 변화가 없다'],0,'직렬로 연결할수록 전체 저항이 커지고 회로에 흐르는 전류의 세기가 작아져요.'],
+[4,'저항을 병렬로 연결하는 수를 늘리면?',['전체 저항이 작아지고 회로 전체에 흐르는 전류가 커진다','전체 저항이 커지고 회로 전체에 흐르는 전류가 작아진다','각 저항에 걸리는 전압이 작아진다','아무 변화가 없다'],0,'병렬로 연결할수록 전체 저항이 작아지고 회로 전체에 흐르는 전류의 세기는 커져요.'],
+[4,'직렬로 연결한 두 전구 중 하나의 연결이 끊어지면 다른 전구도 꺼진다.',0,0,'직렬연결은 하나라도 고장 나면 회로 전체에 전류가 흐르지 않아요.'],
+[4,'병렬로 연결한 각 저항에 걸리는 전압은 서로 같다.',0,0,'병렬연결에서는 각 저항(전기 기구)에 모두 같은 크기의 전압이 걸려요.'],
+[4,'멀티탭의 단자들은 서로 어떻게 연결되어 있을까?',['병렬연결','직렬연결','연결되어 있지 않다','단자마다 다르게'],0,'멀티탭의 단자들은 병렬연결되어 있어서 각각 따로 켜거나 끌 수 있어요.'],
+[4,'멀티탭에 연결하는 전기 기구의 개수가 늘어나면 멀티탭 전선에 흐르는 전체 전류의 세기는?',['커진다','작아진다','변하지 않는다','0이 된다'],0,'병렬로 연결된 기구가 늘수록 전체 저항이 작아져 전선에 흐르는 전체 전류가 커져요.'],
+[4,'가정의 전기 기구를 병렬로 연결해서 좋은 점은?',['한 기구를 꺼도 다른 기구를 계속 쓸 수 있다','전기를 전혀 쓰지 않게 된다','모든 기구에 흐르는 전류가 같아진다','전선이 필요 없다'],0,'병렬연결하면 다른 기구의 영향을 받지 않고 각각 사용할 수 있어요.'],
+// 5 전기 에너지의 전환
+[5,'전등에서 전기 에너지는 주로 어떤 에너지로 전환될까?',['빛에너지','운동 에너지','화학 에너지','소리 에너지'],0,'전등은 전기 에너지를 빛에너지로 전환해요.'],
+[5,'선풍기에서 전기 에너지는 주로 어떤 에너지로 전환될까?',['운동 에너지','빛에너지','열에너지','화학 에너지'],0,'선풍기는 전기 에너지를 운동 에너지로 전환해 바람을 일으켜요.'],
+[5,'전기다리미에서 전기 에너지는 주로 어떤 에너지로 전환될까?',['열에너지','빛에너지','운동 에너지','화학 에너지'],0,'전기다리미는 전기 에너지를 열에너지로 전환해요.'],
+[5,'휴대 전화 배터리를 충전할 때 전기 에너지는 어떤 에너지로 전환될까?',['화학 에너지','빛에너지','열에너지','소리 에너지'],0,'배터리를 충전하면 전기 에너지가 화학 에너지로 전환되어 저장돼요.'],
+[5,'텔레비전으로 영상을 볼 때 전기 에너지는 주로 어떤 에너지로 전환될까?',['빛에너지와 소리 에너지','운동 에너지','화학 에너지','열에너지만'],0,'텔레비전은 전기 에너지를 빛에너지와 소리 에너지로 전환해요.'],
+[5,'전기 기구가 1초 동안 사용하는 전기 에너지의 양을 무엇이라고 할까?',['소비 전력','전압','저항','에너지 효율'],0,'1초 동안 사용하는 전기 에너지의 양을 소비 전력이라고 해요. 단위는 W(와트)예요.'],
+[5,'소비 전력이 1000 W인 전기 기구는 1초 동안 몇 J의 전기 에너지를 사용할까?',['1000 J','1 J','100 J','10 J'],0,'소비 전력이 1 W인 기구는 1초 동안 1 J을 사용해요. 그래서 1000 W는 1초에 1000 J이에요.'],
+[5,'공급한 전기 에너지 중에서 필요한 에너지로 전환되는 비율을 무엇이라고 할까?',['에너지 효율','소비 전력','대기 전력','전압'],0,'에너지 효율이 높을수록 같은 전기 에너지로 필요한 에너지를 더 많이 얻을 수 있어요.'],
+[5,'전기 기구를 실제로 사용하지 않을 때에도 소비하는 전력은?',['대기 전력','소비 전력','전압','저항'],0,'사용하지 않을 때 소비하는 전력을 대기 전력이라고 해요. 플러그를 뽑으면 줄일 수 있어요.'],
+[5,'전기 에너지를 효율적으로 사용하는 방법이 아닌 것은?',['쓰지 않는 기구의 플러그를 꽂아 둔다','발광 다이오드(LED)등을 사용한다','에너지 소비 효율 등급이 1등급인 기구를 쓴다','사용하지 않는 기구의 플러그를 뽑는다'],0,'플러그를 꽂아 두면 대기 전력이 계속 소비돼요.'],
+[5,'에너지 효율이 높은 전기 기구를 사용하면 전기 에너지를 절약할 수 있다.',0,0,'같은 일을 하는 데 전기 에너지가 덜 들기 때문에 절약할 수 있어요.'],
+[5,'특정 온도 이하에서 전기 저항이 0이 되는 물질은?',['초전도체','반도체','부도체','도체'],0,'초전도체는 전기 저항이 없고 자석을 띄울 수 있어 자기 부상 열차에도 이용돼요.'],
+// 6 전류가 만드는 자기장
+[6,'자기력이 작용하는 공간을 무엇이라고 할까?',['자기장','전기력','전류','전압'],0,'자기력이 작용하는 공간을 자기장이라고 해요.'],
+[6,'자기장의 방향은 나침반 바늘의 어느 극이 가리키는 방향일까?',['N극','S극','N극과 S극의 가운데','바늘의 길이 방향 모두'],0,'자기장의 방향은 나침반 바늘의 N극이 가리키는 방향이에요.'],
+[6,'코일에 전류가 흐르면 주위에 놓은 나침반 바늘이 움직이는 까닭은?',['코일 주위에 자기장이 생기기 때문','코일이 뜨거워지기 때문','나침반이 대전되기 때문','코일에서 바람이 나오기 때문'],0,'전류가 흐르는 코일 주위에는 자기장이 생겨요.'],
+[6,'코일에 흐르는 전류의 방향을 반대로 바꾸면?',['자기장의 방향도 반대로 바뀐다','자기장이 사라진다','자기장의 세기가 2배가 된다','아무 변화가 없다'],0,'전류의 방향이 바뀌면 코일 주위의 자기장이 반대로 바뀌어 나침반 바늘의 방향도 바뀌어요.'],
+[6,'코일에 흐르는 전류의 세기가 변하면 자기장의 세기도 변한다.',0,0,'전류의 세기가 변하면 자기장의 세기도 변해요.'],
+[6,'코일에 흐르는 전류의 방향이 반대가 되면 자기장의 세기가 약해진다.',0,1,'전류의 방향이 바뀌면 자기장의 방향이 바뀌는 것이지, 세기가 약해지는 것은 아니에요.'],
+[6,'자석의 성질을 띠는 물체 사이에 작용하는 힘은?',['자기력','전기력','마찰력','부력'],0,'자석의 성질을 띠는 물체 사이에 작용하는 힘을 자기력이라고 해요.'],
+[6,'전류가 흐르는 코일 주위에 놓인 나침반 바늘은 위치와 상관없이 모두 같은 방향을 가리킨다.',0,1,'코일 주위의 자기장 모양에 따라 위치마다 나침반 바늘이 가리키는 방향이 달라요.'],
+// 7 코일이 받는 힘
+[7,'자기장 안에 놓인 코일에 전류가 흐르면 코일은?',['힘을 받아 움직인다','아무 힘도 받지 않는다','자기장을 없앤다','전기를 띠지 않게 된다'],0,'자기장 안에 놓인 코일에 전류가 흐르면 코일은 힘을 받아 움직여요.'],
+[7,'오른손의 네 손가락을 자기장 방향으로 펴고 엄지손가락을 전류 방향으로 향하게 할 때, 코일이 받는 힘의 방향은?',['손바닥이 향하는 방향','손등이 향하는 방향','엄지손가락이 가리키는 방향','네 손가락이 가리키는 방향'],0,'손바닥이 향하는 방향이 코일이 받는 힘의 방향이에요.'],
+[7,'전기 그네 실험에서 전류의 방향만 반대로 바꾸면 그네는?',['반대 방향으로 힘을 받는다','같은 방향으로 더 세게 움직인다','움직이지 않는다','위아래로만 움직인다'],0,'전류의 방향이 바뀌면 코일이 받는 힘의 방향도 바뀌어요.'],
+[7,'전기 그네 실험에서 말굽자석의 두 극을 바꾸면 그네는?',['반대 방향으로 힘을 받는다','같은 방향으로 움직인다','움직이지 않는다','더 크게 같은 방향으로 움직인다'],0,'자기장의 방향이 바뀌면 코일이 받는 힘의 방향도 바뀌어요.'],
+[7,'전기 그네 실험에서 전류의 방향과 자기장의 방향을 모두 바꾸면 그네는?',['처음과 같은 방향으로 움직인다','처음과 반대 방향으로 움직인다','움직이지 않는다','회전한다'],0,'방향이 두 번 바뀌는 셈이라 힘의 방향은 처음과 같아요.'],
+[7,'자기장 안에서 코일이 받는 힘을 크게 하는 방법은?',['더 센 전류를 흐르게 한다','전류의 방향을 바꾼다','자석의 두 극을 바꾼다','코일 색깔을 바꾼다'],0,'코일이 받는 힘은 센 전류가 흐를수록, 자기장이 셀수록 커져요. 방향을 바꾸면 힘의 방향만 바뀌어요.'],
+[7,'자기장 속에서 전류가 흐르는 코일이 힘을 받아 회전하는 장치는?',['전동기','전지','저항','나침반'],0,'전동기는 자기장 안에서 전류가 흐르는 코일이 받는 힘을 이용해 회전해요.'],
+[7,'전동기 속 코일이 회전하는 까닭은?',['코일의 왼쪽과 오른쪽 부분에 흐르는 전류의 방향이 반대라서 받는 힘의 방향도 반대이기 때문','코일 전체가 한 방향으로 힘을 받기 때문','자석이 코일을 밀어내기만 하기 때문','코일이 뜨거워져서 팽창하기 때문'],0,'왼쪽 부분과 오른쪽 부분이 받는 힘의 방향이 반대라서 코일이 회전해요.'],
+[7,'전류가 흐르는 코일이 받는 힘을 활용한 예가 아닌 것은?',['전자석 기중기','선풍기','드론','이어폰'],0,'선풍기, 드론, 이어폰은 코일이 받는 힘을 활용해요. 전자석 기중기는 전류가 만드는 자기장(전자석)을 이용해요.'],
+[7,'이어폰에서 소리가 나는 원리는?',['코일과 자석 사이에 밀고 당기는 힘이 작용해 진동판이 떨린다','코일이 뜨거워져 공기가 팽창한다','정전기 유도로 진동판이 대전된다','전지가 직접 소리를 낸다'],0,'코일에 전류가 흐르면 코일과 자석 사이에 힘이 작용해 진동판이 떨리면서 소리가 나요.']
+]};
+</script>
+<script>
+(function(){
+  const NSV='http://www.w3.org/2000/svg',g=document.getElementById('bld'),svg=document.getElementById('city');
+  const B=[[8,64,118],[80,58,168],[146,86,108],[240,56,192],[304,78,142],[392,60,204],[460,92,126],[560,58,176],[626,70,136],[704,56,160],[766,40,110]];
+  const wins=[];
+  B.forEach(([x,w,h])=>{
+    const r=document.createElementNS(NSV,'rect');r.setAttribute('x',x);r.setAttribute('y',232-h);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('fill','#141c45');r.setAttribute('stroke','#2a3570');g.appendChild(r);
+    for(let y=232-h+12;y<222;y+=20)for(let xx=x+8;xx<x+w-10;xx+=15){const t=document.createElementNS(NSV,'rect');
+      t.setAttribute('x',xx);t.setAttribute('y',y);t.setAttribute('width',8);t.setAttribute('height',10);t.setAttribute('rx',1.5);t.setAttribute('class','w');g.appendChild(t);wins.push(t)}
+  });
+  let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  for(let i=wins.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[wins[i],wins[j]]=[wins[j],wins[i]]}
+  GAME.hero=r=>{const n=Math.round(Math.max(0,Math.min(1,r))*wins.length);wins.forEach((w,i)=>w.classList.toggle('on',i<n))};
+  GAME.react=ok=>{svg.classList.remove('zap','dim');void svg.getBoundingClientRect();svg.classList.add(ok?'zap':'dim');setTimeout(()=>svg.classList.remove('zap','dim'),650)};
+})();
+</script>
+<script>
+(()=>{
+const G=window.GAME,$=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-let sel=new Set(T.map((_,i)=>i)),cnt='10',list=[],idx=0,res=[],answered=false,lastPool=[];
-try{const s=JSON.parse(localStorage.getItem('eqz')||'null');if(s){sel=new Set(s.sel);cnt=s.cnt}}catch(e){}
-const save=()=>{try{localStorage.setItem('eqz',JSON.stringify({sel:[...sel],cnt}))}catch(e){}};
+const KEY='quizgame-'+G.id;
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+S.stars=S.stars||{};S.best=S.best||{};if(S.sound===undefined)S.sound=true;
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const QS=G.Q.map((r,i)=>({id:i,s:r[0],q:r[1],o:r[2]||['O','X'],ox:!r[2],a:r[3],e:r[4]}));
+const NS=G.stages.length;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function drawSetup(){
-  $('topics').innerHTML=T.map((t,i)=>{const n=Q.filter(q=>q.t===i).length;return `<label class="chip"><input type="checkbox" value="${i}" ${sel.has(i)?'checked':''}><span>${t} <small>${n}문제</small></span></label>`}).join('');
-  $('counts').innerHTML=['10','20','all'].map(c=>`<label class="chip"><input type="radio" name="cnt" value="${c}" ${cnt===c?'checked':''}><span>${c==='all'?'선택한 주제 전부':c+'문제'}</span></label>`).join('');
-  $('startBtn').disabled=!sel.size;
+/* ---------- 소리 ---------- */
+let ac;
+function tone(fs,d=.1,type='triangle',gain=.07){
+  if(!S.sound)return;
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;
+    fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
+      g.gain.setValueAtTime(gain,t+i*d);g.gain.exponentialRampToValueAtTime(.0008,t+i*d+d*1.8);
+      o.connect(g).connect(ac.destination);o.start(t+i*d);o.stop(t+i*d+d*1.9)})}catch(e){}
 }
-$('topics').addEventListener('change',e=>{const v=+e.target.value;e.target.checked?sel.add(v):sel.delete(v);save();drawSetup()});
-$('counts').addEventListener('change',e=>{cnt=e.target.value;save()});
-$('allBtn').onclick=()=>{sel=new Set(T.map((_,i)=>i));save();drawSetup()};
+const sfx={ok:c=>tone([660,880,1100+Math.min(c,8)*60],.07),no:()=>tone([240,170],.13,'sawtooth',.045),
+  win:()=>tone([523,659,784,1047,1319],.11),lose:()=>tone([392,330,262,196],.17),click:()=>tone([520],.04,'triangle',.035),
+  warn:()=>tone([900],.04,'square',.02)};
 
-function show(id){for(const s of ['setup','quiz','result'])$(s).hidden=s!==id;window.scrollTo({top:$(id).offsetTop-20,behavior:'smooth'})}
-function prep(q){if(q.o===OX)return {...q,oo:OX,aa:q.a};const ord=shuf(q.o.map((_,i)=>i));return {...q,oo:ord.map(i=>q.o[i]),aa:ord.indexOf(q.a)}}
-function start(pool){lastPool=pool;list=pool.map(prep);idx=0;res=[];show('quiz');meter();drawQ()}
-$('startBtn').onclick=()=>{let p=shuf(Q.filter(q=>sel.has(q.t)));if(cnt!=='all')p=p.slice(0,+cnt);start(p)};
+/* ---------- 공통 ---------- */
+const hero=r=>{try{G.hero&&G.hero(r)}catch(e){}};
+const react=ok=>{try{G.react&&G.react(ok)}catch(e){}};
+const totalStars=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
+const maxStars=()=>NS*3;
+const starStr=n=>'<span class="stars" aria-label="별 '+n+'개">'+[0,1,2].map(i=>`<i class="${i<n?'on':''}">★</i>`).join('')+'</span>';
+function setView(v){document.body.dataset.view=v;window.scrollTo({top:0,behavior:reduced?'auto':'smooth'})}
+function soundBtn(){return `<button class="ghost sm" id="snd" aria-pressed="${S.sound}">${S.sound?'🔊 소리 켬':'🔇 소리 끔'}</button>`}
+function bindSound(){const b=$('#snd');if(b)b.onclick=()=>{S.sound=!S.sound;persist();b.textContent=S.sound?'🔊 소리 켬':'🔇 소리 끔';b.setAttribute('aria-pressed',S.sound);sfx.click()}}
 
-function meter(){
-  const ok=res.filter(r=>r.ok).length,tot=list.length||1;
-  $('mScore').textContent=ok;$('mDone').textContent=`${res.length} / ${list.length}`;
-  const b=Math.round(ok/tot*100);$('mBright').textContent=b+'%';
-  $('glow').setAttribute('opacity',(b/100).toFixed(2));
-  $('fil').setAttribute('stroke',b>0?'#fff3a6':'#fff');$('fil').setAttribute('opacity',(.7+.3*b/100).toFixed(2));
+/* ---------- 타이틀 ---------- */
+function title(){
+  stopTimer();setView('title');hero(totalStars()/maxStars());
+  app.innerHTML=`<section class="panel center">
+    <p class="kicker">${esc(G.kicker)}</p>
+    <h1>${esc(G.title)}</h1>
+    <p class="lead">${esc(G.story)}</p>
+    <div class="menu">
+      <button class="btn big" id="go">▶ 모험 시작</button>
+      <button class="btn alt" id="rush">⏱ 60초 타임어택<small>최고 ${S.best.rush||0}점</small></button>
+      <button class="btn alt" id="boss">${esc(G.bossIcon)} 최종 보스전<small>최고 ${S.best.boss||0}점</small></button>
+    </div>
+    <p class="meta">모은 별 <b>${totalStars()}</b> / ${maxStars()} · 문제 ${QS.length}개 · 교과서 내용만으로 만들었어요</p>
+    <details class="how"><summary>게임 방법</summary>
+      <ul><li><b>스테이지</b>: 소단원마다 7문제. 하트 3개가 모두 사라지면 실패예요.</li>
+      <li><b>콤보</b>: 연속으로 맞히면 점수가 더 커져요. 빨리 맞힐수록 시간 보너스!</li>
+      <li><b>별</b>: 정답률 90% 이상 ★★★, 70% 이상 ★★, 끝까지 가면 ★</li>
+      <li><b>보스전</b>: 모든 단원이 섞여 나와요. <b>타임어택</b>: 60초 동안 최대한 많이!</li>
+      <li>키보드: 1~4 또는 O/X로 답하고 Enter로 다음 문제</li></ul></details>
+    <div class="row c">${soundBtn()}</div>
+  </section>`;
+  $('#go').onclick=()=>{sfx.click();map()};$('#rush').onclick=()=>{sfx.click();startRush()};$('#boss').onclick=()=>{sfx.click();startBoss()};bindSound();
 }
-function drawLamps(){$('lamps').innerHTML=list.map((_,i)=>{const r=res[i];return `<i class="${r?(r.ok?'on':'off'):''} ${i===idx?'cur':''}" title="${i+1}번"></i>`}).join('')}
-function drawQ(){
-  const q=list[idx];answered=false;drawLamps();
-  $('qTag').textContent=`${idx+1}번 · ${T[q.t]}`;
-  $('qText').textContent=q.q;
-  $('qFig').hidden=!q.fig;$('qFig').innerHTML=q.fig?F[q.fig]:'';
-  const ox=q.oo===OX;$('qOpts').className='opts'+(ox?' ox':'');
-  $('qOpts').innerHTML=q.oo.map((o,i)=>`<button class="opt" data-i="${i}">${ox?esc(o):`<span class="n">${i+1}</span><span>${esc(o)}</span>`}</button>`).join('');
-  $('qFb').innerHTML='';$('nextBtn').disabled=true;
-  $('nextBtn').textContent=idx===list.length-1?'결과 보기':'다음 문제';
+
+/* ---------- 스테이지 지도 ---------- */
+function map(){
+  stopTimer();setView('map');hero(totalStars()/maxStars());
+  app.innerHTML=`<section class="panel">
+    <div class="row sb"><button class="ghost sm" id="home">← 처음 화면</button><span class="pill">★ ${totalStars()} / ${maxStars()}</span></div>
+    <h2>스테이지를 골라요</h2>
+    <ol class="map">${G.stages.map((s,i)=>{const st=S.stars[i]||0;return `<li><button class="node ${st?'clear':''}" data-s="${i}">
+      <span class="ico" aria-hidden="true">${esc(s.icon)}</span><span class="nm"><small>STAGE ${i+1}</small>${esc(s.name)}</span>
+      ${starStr(st)}<span class="bs">${S.best['s'+i]?'최고 '+S.best['s'+i]+'점':'도전 전'}</span></button></li>`}).join('')}
+      <li class="bossli"><button class="node boss" data-s="boss"><span class="ico" aria-hidden="true">${esc(G.bossIcon)}</span>
+      <span class="nm"><small>FINAL</small>${esc(G.bossName)}</span><span class="bs">${S.best.boss?'최고 '+S.best.boss+'점':'모든 단원 섞어서'}</span></button></li>
+    </ol></section>`;
+  $('#home').onclick=()=>{sfx.click();title()};
+  app.querySelectorAll('.node').forEach(b=>b.onclick=()=>{sfx.click();b.dataset.s==='boss'?startBoss():startStage(+b.dataset.s)});
 }
-function pick(i){
-  if(answered)return;answered=true;const q=list[idx],ok=i===q.aa;
-  res[idx]={q,ok,pick:i};
-  [...$('qOpts').children].forEach((b,j)=>{b.disabled=true;if(j===q.aa)b.classList.add('right');else if(j===i)b.classList.add('wrong')});
-  $('qFb').innerHTML=`<div class="fb ${ok?'':'bad'}"><b>${ok?'정답! 전구가 조금 더 밝아졌어요.':'아쉬워요. 정답은 '+esc(q.oo===OX?q.oo[q.aa]:(q.aa+1)+'번 '+q.oo[q.aa])+'입니다.'}</b>${esc(q.e)}</div>`;
-  $('nextBtn').disabled=false;$('nextBtn').focus({preventScroll:true});meter();drawLamps();
+
+/* ---------- 게임 진행 ---------- */
+let R=null,tick=null;
+function prep(q){if(q.ox)return{...q,oo:q.o,aa:q.a};const ord=shuf(q.o.map((_,i)=>i));return{...q,oo:ord.map(i=>q.o[i]),aa:ord.indexOf(q.a)}}
+function begin(mode,list,opt){
+  R={mode,list:list.map(prep),idx:0,hearts:opt.hearts,maxH:opt.hearts,score:0,combo:0,maxCombo:0,res:[],per:opt.per,
+     left:opt.per||opt.total,total:opt.total,stage:opt.stage,label:opt.label,answered:false,done:false};
+  setView('play');drawPlay();ask();if(mode==='rush')startTimer();
 }
-$('qOpts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(+b.dataset.i)});
-function next(){if(!answered)return;if(idx<list.length-1){idx++;drawQ();$('quiz').scrollIntoView({behavior:'smooth',block:'start'})}else finish()}
-$('nextBtn').onclick=next;
-$('quitBtn').onclick=()=>{if(!res.filter(Boolean).length){show('setup');return}finish()};
-document.addEventListener('keydown',e=>{
-  if($('quiz').hidden||e.target.tagName==='INPUT')return;
-  const q=list[idx];if(!q)return;
-  if(e.key==='Enter'&&answered){e.preventDefault();next();return}
-  if(answered)return;
-  if(q.oo===OX){const k=e.key.toUpperCase();if(k==='O')pick(0);if(k==='X')pick(1);if(k==='1'||k==='2')pick(+k-1);return}
-  const n=+e.key;if(n>=1&&n<=q.oo.length)pick(n-1);
-});
+function startStage(s){begin('stage',shuf(QS.filter(q=>q.s===s)).slice(0,7),{hearts:3,per:20,stage:s,label:G.stages[s].name})}
+function startBoss(){const p=[];for(let s=0;s<NS;s++)p.push(...shuf(QS.filter(q=>q.s===s)).slice(0,2));begin('boss',shuf(p),{hearts:3,per:15,label:G.bossName})}
+function startRush(){begin('rush',shuf(QS),{hearts:0,total:60,label:'60초 타임어택'})}
+function startRetry(ids){begin('retry',shuf(ids.map(i=>QS[i])),{hearts:3,per:20,label:'틀린 문제 다시 풀기'})}
+
+function drawPlay(){
+  app.innerHTML=`<section class="play">
+    <div class="hud">
+      <div class="hearts" id="hearts" aria-label="남은 하트"></div>
+      <div class="sc"><small>SCORE</small><b id="score">0</b></div>
+      <div class="cb" id="combo" aria-live="polite"></div>
+      <button class="ghost sm" id="quit">나가기</button>
+    </div>
+    <div class="tbar" aria-hidden="true"><i id="tfill"></i><span id="tnum"></span></div>
+    <div class="dots" id="dots"></div>
+    <div class="qcard" id="qcard">
+      <div class="tagrow"><span class="tag" id="tag"></span><span class="qn" id="qn"></span></div>
+      <p class="q" id="qt"></p>
+      <div class="opts" id="opts"></div>
+      <div id="fb" aria-live="polite"></div>
+    </div></section>`;
+  $('#quit').onclick=()=>{sfx.click();stopTimer();R.mode==='rush'||R.mode==='boss'?title():(R.mode==='retry'?title():map())};
+  $('#opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)answer(+b.dataset.i)});
+}
+function hud(){
+  const h=$('#hearts');
+  if(R.mode==='rush')h.innerHTML='<span class="rushlbl">⏱ 타임어택</span>';
+  else h.innerHTML=Array.from({length:R.maxH},(_,i)=>`<i class="${i<R.hearts?'on':''}">♥</i>`).join('');
+  $('#score').textContent=R.score;
+  $('#combo').innerHTML=R.combo>=2?`<b>${R.combo}</b> COMBO`:'';
+  $('#combo').classList.toggle('hot',R.combo>=5);
+  const d=$('#dots');
+  if(R.mode==='rush')d.innerHTML=`<span class="rushc">${R.res.filter(r=>r.ok).length}문제 맞힘 · ${R.res.length}문제 풀이</span>`;
+  else d.innerHTML=R.list.map((_,i)=>{const r=R.res[i];return `<i class="${r?(r.ok?'ok':'no'):''} ${i===R.idx&&!R.done?'cur':''}"></i>`}).join('');
+  const prog=R.mode==='rush'?Math.min(1,R.res.filter(r=>r.ok).length/20):R.res.filter(r=>r&&r.ok).length/R.list.length;
+  hero(prog);
+}
+function ask(){
+  if(R.mode==='rush'&&R.idx>=R.list.length){R.list=R.list.concat(shuf(QS).map(prep))}
+  const q=R.list[R.idx];R.answered=false;R.t0=performance.now();
+  $('#tag').textContent=G.stages[q.s].icon+' '+G.stages[q.s].name;
+  $('#qn').textContent=R.mode==='rush'?'':`${R.idx+1} / ${R.list.length}`;
+  $('#qt').textContent=q.q;
+  const o=$('#opts');o.className='opts'+(q.ox?' ox':'');
+  o.innerHTML=q.oo.map((t,i)=>`<button class="opt ${q.ox?(i?'x':'o'):''}" data-i="${i}">${q.ox?(i?'✕':'◯'):`<span class="n">${i+1}</span><span class="t">${esc(t)}</span>`}</button>`).join('');
+  $('#fb').innerHTML='';hud();
+  if(R.mode!=='rush'){R.left=R.per;startTimer()}
+  const qc=$('#qcard');qc.classList.remove('in');void qc.offsetWidth;qc.classList.add('in');
+}
+function startTimer(){
+  stopTimer();let last=performance.now(),warned=0;
+  const f=$('#tfill'),n=$('#tnum'),tot=R.mode==='rush'?R.total:R.per;
+  const draw=()=>{f.style.width=Math.max(0,R.left/tot*100)+'%';f.classList.toggle('low',R.left<=5);n.textContent=Math.ceil(Math.max(0,R.left))+'초'};
+  draw();
+  tick=setInterval(()=>{const now=performance.now();R.left-=(now-last)/1000;last=now;draw();
+    if(R.left<=3&&Math.ceil(R.left)!==warned&&R.left>0){warned=Math.ceil(R.left);sfx.warn()}
+    if(R.left<=0){stopTimer();if(R.mode==='rush'){R.answered=true;finish()}else if(!R.answered)answer(-1)}},100);
+}
+function stopTimer(){if(tick){clearInterval(tick);tick=null}}
+
+function answer(i){
+  if(R.answered||R.done)return;R.answered=true;
+  const q=R.list[R.idx],ok=i===q.aa,secs=(performance.now()-R.t0)/1000;
+  if(R.mode!=='rush')stopTimer();
+  let gain=0;
+  if(ok){R.combo++;R.maxCombo=Math.max(R.maxCombo,R.combo);
+    const tb=R.mode==='rush'?Math.max(0,Math.round((6-secs)*10)):Math.max(0,Math.round(R.left*5));
+    gain=100+Math.min(R.combo-1,10)*20+tb;R.score+=gain;sfx.ok(R.combo);burst();popup('+'+gain)}
+  else{R.combo=0;if(R.mode!=='rush')R.hearts--;sfx.no();shake()}
+  R.res[R.idx]={q,ok,pick:i};react(ok);
+  [...$('#opts').children].forEach((b,j)=>{b.disabled=true;if(j===q.aa)b.classList.add('right');else if(j===i)b.classList.add('wrong')});
+  hud();
+  const ansTxt=q.ox?q.oo[q.aa]:q.oo[q.aa];
+  if(R.mode==='rush'){
+    $('#fb').innerHTML=`<div class="flash ${ok?'':'bad'}">${ok?'정답!':'정답: '+esc(ansTxt)}</div>`;
+    setTimeout(()=>{if(R.done||R.left<=0)return;R.idx++;ask()},ok?450:1100);return;
+  }
+  const over=R.hearts<=0,last=R.idx>=R.list.length-1;
+  const head=i<0?'⏰ 시간 초과!':ok?pick(['정답이에요!','완벽해요!','좋아요!','그렇죠!']):'아쉬워요!';
+  $('#fb').innerHTML=`<div class="fb ${ok?'':'bad'}"><b>${head}${ok?'':' 정답은 <u>'+esc(q.ox?q.oo[q.aa]:ansTxt)+'</u>'}</b><p>${esc(q.e)}</p>
+    <button class="btn" id="next">${over?'결과 보기':last?'결과 보기':'다음 문제 →'}</button></div>`;
+  const nb=$('#next');nb.onclick=next;nb.focus({preventScroll:true});
+  $('#fb').scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
+}
+const pick=a=>a[Math.random()*a.length|0];
+function next(){if(!R||!R.answered||R.done)return;sfx.click();if(R.hearts<=0&&R.mode!=='rush'||R.idx>=R.list.length-1){finish();return}R.idx++;ask()}
+
+function burst(){
+  if(reduced)return;const c=$('#qcard'),b=document.createElement('div');b.className='burst';
+  for(let k=0;k<16;k++){const s=document.createElement('i');const a=Math.PI*2*k/16,d=60+Math.random()*70;
+    s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d+'px');s.style.setProperty('--h',(Math.random()*360|0));b.appendChild(s)}
+  c.appendChild(b);setTimeout(()=>b.remove(),900);
+}
+function popup(t){const s=$('#score');if(!s)return;const p=document.createElement('span');p.className='pop';p.textContent=t;s.parentNode.appendChild(p);setTimeout(()=>p.remove(),900)}
+function shake(){const c=$('#qcard');if(!c||reduced)return;c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}
+
+/* ---------- 결과 ---------- */
 function finish(){
-  const done=res.filter(Boolean),ok=done.filter(r=>r.ok).length,pct=done.length?Math.round(ok/done.length*100):0;
-  $('rTitle').textContent=pct===100?'전구가 환하게 켜졌어요!':pct>=70?'잘했어요! 거의 다 밝혔어요':'조금만 더! 해설을 다시 읽어 봐요';
-  $('rScore').textContent=`${ok} / ${done.length}`;
-  $('rMsg').textContent=`정답률 ${pct}%`+(done.length<list.length?` · ${list.length}문제 중 ${done.length}문제를 풀었어요`:'');
-  const by=T.map((t,i)=>{const d=done.filter(r=>r.q.t===i);return {t,n:d.length,ok:d.filter(r=>r.ok).length}}).filter(x=>x.n);
-  $('rBars').innerHTML=by.map(x=>`<div class="bar"><span>${x.t}</span><div class="tr"><div style="width:${x.ok/x.n*100}%"></div></div><em>${x.ok}/${x.n}</em></div>`).join('');
+  stopTimer();R.done=true;
+  const done=R.res.filter(Boolean),ok=done.filter(r=>r.ok).length,acc=done.length?ok/done.length:0;
+  const cleared=R.mode==='rush'||R.hearts>0;
+  let stars=0;if(R.mode==='stage'&&cleared&&done.length===R.list.length)stars=acc>=.9?3:acc>=.7?2:1;
+  const key=R.mode==='stage'?'s'+R.stage:R.mode;let rec=false;
+  if(R.mode!=='retry'&&R.score>(S.best[key]||0)){S.best[key]=R.score;rec=true}
+  if(R.mode==='stage'&&stars>(S.stars[R.stage]||0))S.stars[R.stage]=stars;
+  persist();(cleared?sfx.win:sfx.lose)();setView('result');
   const wrong=done.filter(r=>!r.ok);
-  $('retryWrong').hidden=!wrong.length;$('rRevH').hidden=!wrong.length;
-  $('rRev').innerHTML=wrong.map(r=>`<div><b>${esc(r.q.q)}</b><p>정답: <strong>${esc(r.q.oo[r.q.aa])}</strong> · 내가 고른 답: ${esc(r.q.oo[r.pick])}</p><p>${esc(r.q.e)}</p></div>`).join('');
-  show('result');
+  const ttl=R.mode==='rush'?'⏱ 타임 오버!':!cleared?G.failText:acc===1?G.perfectText:G.clearText;
+  app.innerHTML=`<section class="panel center res">
+    <p class="kicker">${esc(R.label)}</p><h2>${esc(ttl)}</h2>
+    ${R.mode==='stage'?`<div class="bigstars">${starStr(stars)}</div>`:''}
+    <div class="big">${R.score}<small>점</small></div>${rec?'<p class="rec">🏆 최고 기록 경신!</p>':''}
+    <div class="stats"><div><b>${ok}/${done.length}</b><span>맞힌 문제</span></div><div><b>${Math.round(acc*100)}%</b><span>정답률</span></div><div><b>${R.maxCombo}</b><span>최대 콤보</span></div></div>
+    <div class="menu">
+      ${wrong.length?`<button class="btn" id="rw">틀린 ${wrong.length}문제 다시 풀기</button>`:''}
+      <button class="btn alt" id="again">다시 도전</button>
+      ${R.mode==='stage'&&R.stage<NS-1?`<button class="btn alt" id="nx">다음 스테이지 →</button>`:''}
+      <button class="ghost" id="back">${R.mode==='stage'?'스테이지 지도':'처음 화면'}</button>
+    </div>
+    ${wrong.length?`<h3>틀린 문제 복습</h3><div class="rev">${wrong.map(r=>`<div><b>${esc(r.q.q)}</b>
+      <p>정답: <strong>${esc(r.q.oo[r.q.aa])}</strong>${r.pick>=0?' · 내 답: '+esc(r.q.oo[r.pick]):' · 시간 초과'}</p><p class="ex">${esc(r.q.e)}</p></div>`).join('')}</div>`:''}
+  </section>`;
+  hero(R.mode==='stage'?stars/3:acc);
+  const m=R.mode,st=R.stage,ids=wrong.map(r=>r.q.id);
+  if(ids.length)$('#rw').onclick=()=>{sfx.click();startRetry(ids)};
+  $('#again').onclick=()=>{sfx.click();m==='stage'?startStage(st):m==='boss'?startBoss():m==='rush'?startRush():startRetry(ids.length?ids:R.list.map(q=>q.id))};
+  if($('#nx'))$('#nx').onclick=()=>{sfx.click();startStage(st+1)};
+  $('#back').onclick=()=>{sfx.click();m==='stage'?map():title()};
 }
-$('retryWrong').onclick=()=>start(shuf(res.filter(r=>r&&!r.ok).map(r=>Q.find(x=>x.q===r.q.q))));
-$('again').onclick=()=>$('startBtn').click();
-$('home').onclick=()=>{list=[];res=[];meter();drawSetup();show('setup')};
-drawSetup();meter();
-}
+
+/* ---------- 키보드 ---------- */
+document.addEventListener('keydown',e=>{
+  if(document.body.dataset.view!=='play'||!R||R.done)return;
+  if(e.key==='Enter'&&R.answered&&R.mode!=='rush'){e.preventDefault();next();return}
+  if(R.answered)return;const q=R.list[R.idx];
+  if(q.ox){const k=e.key.toUpperCase();if(k==='O'||k==='1')answer(0);else if(k==='X'||k==='2')answer(1);return}
+  const n=+e.key;if(n>=1&&n<=q.oo.length)answer(n-1);
+});
+document.addEventListener('visibilitychange',()=>{});
+title();
+})();
+
 </script>
 </body>
 </html>
